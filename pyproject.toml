@@ -1,0 +1,24 @@
+[project]
+name = "env-lock"
+version = "0.1.0"
+description = "Terminal tool for hardware-backed environment secret encryption and injection via YubiKey"
+readme = "README.md"
+authors = [{ name = "Isaac David", email = "orpheezt@outlook.com" }]
+requires-python = ">=3.14"
+dependencies = [
+    "cryptography>=50.0.0",
+    "fido2>=2.2.1",
+    "python-dotenv>=1.2.2",
+    "rich>=15.0.0",
+    "typer>=0.27.1",
+]
+
+[project.scripts]
+env-lock = "env_lock.cli:main"
+
+[dependency-groups]
+dev = ["pytest", "pytest-cov>=7.1.0", "ruff", "ty"]
+
+[build-system]
+requires = ["uv_build>=0.12.1,<0.13.0"]
+build-backend = "uv_build"
